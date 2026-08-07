@@ -1,0 +1,79 @@
+/*
+ * Copyright (c) 2020 The ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/output.h>
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+        tab {
+            bindings = <&kp TAB>;
+            key-positions = <0 1>;
+            timeout-ms = <50>;
+        };
+
+        esc {
+            bindings = <&kp ESC>;
+            key-positions = <12 13>;
+            timeout-ms = <50>;
+        };
+
+        up {
+            bindings = <&kp UP>;
+            key-positions = <7 8>;
+            layers = <1 2>;
+            timeout-ms = <50>;
+        };
+
+        down {
+            bindings = <&kp DOWN>;
+            key-positions = <16 17>;
+            timeout-ms = <50>;
+        };
+
+        left {
+            bindings = <&kp LEFT>;
+            key-positions = <18 19>;
+            layers = <0 2>;
+            timeout-ms = <50>;
+        };
+
+        right {
+            bindings = <&kp RIGHT>;
+            key-positions = <20 21>;
+            layers = <0 2>;
+            timeout-ms = <50>;
+        };
+    };
+    keymap0: keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                        &kp ESC     &kp N1    &kp N2     &kp N3    &kp N4    &kp N5    &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS   &kp EQUAL   &kp BSPC    &kp INS   &kp HOME   &kp PG_UP     
+                        &kp TAB     &kp Q     &kp W      &kp E     &kp R     &kp T     &kp Y      &kp U     &kp I      &kp O     &kp P     &kp LBRKT   &kp RBRKT   &kp BSLHT   &kp DEL   &kp END    &kp PG_DN
+                        &kp CLCK    &kp A     &kp S      &kp D     &kp F     &kp G     &kp H      &kp J     &kp K      &kp L     &kp SEMI  &kp SQT     &kp RET
+                        &kp LSHFT   &kp Z     &kp X      &kp C     &kp V     &kp B     &kp N      &kp M     &kp COMMA  &kp DOT   &kp FSLH              &kp RSHFT                         &kp UP
+                        &kp LCTRL   &kp LGUI  &kp LALT                       &kp SPACE                      &kp RALT   &kp RCTRL &mo 1                                         &kp LEFT  &kp DOWN   &kp RIGHT
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+
+        fn_layer {
+
+            bindings = <
+                        &kp GRAVE   &kp F1        &kp F2       &kp F3        &kp F4        &kp F5        &kp F6    &kp F7     &kp F8    &kp F9     &kp F10  &kp F11   &kp F12   &bootloader
+                        &trans      &bt BT_CRL    &none        &none         &none         &none         &none     &none      &none     &none      &none    &none     &none     &sys_reset   
+                        &trans      &kp BT_SEL 0  &kp BT_SEL 1 &kp BT_SEL 2  &kp BT_SEL 3  &kp BT_SEL 4  &kp LEFT  &kp DOWN   &kp UP    &kp RIGHT  &none    &none     &trans
+                        &trans      &none         &none        &none         &none         &none         &none     &none      &none     &none               &none     &trans
+                        &trans      &trans        &trans                                   &trans                                                           &trans    &trans    &trans  
+            >;
+        };
+    };
+};
